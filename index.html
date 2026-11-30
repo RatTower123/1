@@ -1,0 +1,666 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Портал 7Б — Личный кабинет</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f2f5f9;
+    color: #172b4d;
+}
+
+header {
+    background: #0876d1;
+    color: white;
+    padding: 17px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px #0002;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo span {
+    font-weight: normal;
+    font-size: 13px;
+    display: block;
+    margin-top: 3px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: white;
+    color: #0876d1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+.profile-name {
+    font-size: 14px;
+}
+
+nav {
+    background: white;
+    padding: 0 6%;
+    display: flex;
+    gap: 30px;
+    border-bottom: 1px solid #dce3ec;
+    overflow-x: auto;
+}
+
+nav button {
+    background: none;
+    border: none;
+    padding: 18px 4px;
+    color: #425675;
+    cursor: pointer;
+    font-size: 14px;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+}
+
+nav button.active {
+    color: #0876d1;
+    border-bottom-color: #0876d1;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #718096;
+    margin-bottom: 28px;
+    font-size: 14px;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e0e6ee;
+    border-radius: 12px;
+    padding: 23px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px #00000008;
+}
+
+.card h2 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 17px;
+}
+
+.service {
+    background: white;
+    border: 1px solid #e0e6ee;
+    border-radius: 12px;
+    padding: 22px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.service:hover {
+    border-color: #0876d1;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px #0000000c;
+}
+
+.service-icon {
+    width: 45px;
+    height: 45px;
+    background: #e7f3ff;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.service h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.service p {
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid #edf0f4;
+    font-size: 14px;
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.muted {
+    color: #718096;
+}
+
+.blue {
+    color: #0876d1;
+    font-weight: bold;
+}
+
+button.primary {
+    background: #0876d1;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 19px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button.primary:hover {
+    background: #0565b5;
+}
+
+button.secondary {
+    background: #eaf4ff;
+    color: #0876d1;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 17px;
+    cursor: pointer;
+}
+
+.notice {
+    background: #eaf4ff;
+    border-left: 4px solid #0876d1;
+    border-radius: 7px;
+    padding: 17px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th, td {
+    padding: 14px 10px;
+    border-bottom: 1px solid #edf0f4;
+    text-align: left;
+}
+
+th {
+    color: #718096;
+    font-weight: normal;
+}
+
+footer {
+    text-align: center;
+    color: #8492a6;
+    padding: 30px;
+    font-size: 12px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce3ec;
+    border-radius: 7px;
+    margin: 8px 0 15px;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 15px 4%;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .profile-name {
+        display: none;
+    }
+
+    nav {
+        padding: 0 4%;
+        gap: 20px;
+    }
+
+    .container {
+        margin-top: 25px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .info-row {
+        flex-direction: column;
+        gap: 5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        Портал 7Б
+        <span>Школьные электронные сервисы</span>
+    </div>
+
+    <div class="header-right">
+        <div class="profile-name">
+            <b id="headerName">Ученик</b><br>
+            <span>Личный кабинет</span>
+        </div>
+        <div class="avatar" id="avatar">У</div>
+    </div>
+</header>
+
+<nav>
+    <button class="active" onclick="showPage('home', this)">Главная</button>
+    <button onclick="showPage('profile', this)">Мои данные</button>
+    <button onclick="showPage('services', this)">Мои сервисы</button>
+    <button onclick="showPage('schedule', this)">Расписание</button>
+    <button onclick="showPage('settings', this)">Настройки</button>
+</nav>
+
+<div class="container">
+
+<!-- ГЛАВНАЯ -->
+
+<section class="section active" id="home">
+
+    <h1>Здравствуйте, <span id="welcomeName">Ученик</span>!</h1>
+    <p class="subtitle">Ваш личный школьный кабинет · 7Б класс</p>
+
+    <div class="notice">
+        <b>Добро пожаловать на Портал 7Б!</b><br>
+        Здесь собраны основные школьные сервисы и информация для учеников класса.
+    </div>
+
+    <div class="card">
+        <h2>Моя учётная запись</h2>
+
+        <div class="info-row">
+            <span class="muted">ФИО</span>
+            <b id="homeName">Ученик</b>
+        </div>
+
+        <div class="info-row">
+            <span class="muted">Класс</span>
+            <b>7Б</b>
+        </div>
+
+        <div class="info-row">
+            <span class="muted">Статус</span>
+            <span class="blue">Активная запись</span>
+        </div>
+    </div>
+
+    <h2 style="margin:25px 0 15px;">Популярные сервисы</h2>
+
+    <div class="grid">
+        <div class="service" onclick="showPage('schedule')">
+            <div class="service-icon">📅</div>
+            <h3>Расписание</h3>
+            <p>Учебное расписание класса</p>
+        </div>
+
+        <div class="service" onclick="showPage('grades')">
+            <div class="service-icon">📊</div>
+            <h3>Мои оценки</h3>
+            <p>Учебные результаты</p>
+        </div>
+
+        <div class="service" onclick="showPage('tasks')">
+            <div class="service-icon">📚</div>
+            <h3>Задания</h3>
+            <p>Домашние задания</p>
+        </div>
+
+        <div class="service" onclick="showPage('documents')">
+            <div class="service-icon">📄</div>
+            <h3>Документы</h3>
+            <p>Школьные документы</p>
+        </div>
+    </div>
+
+</section>
+
+<!-- МОИ ДАННЫЕ -->
+
+<section class="section" id="profile">
+
+    <h1>Мои данные</h1>
+    <p class="subtitle">Информация о вашей учётной записи</p>
+
+    <div class="card">
+        <h2>Основная информация</h2>
+
+        <label>Фамилия и имя</label>
+        <input id="editName" value="Ученик">
+
+        <label>Класс</label>
+        <input value="7Б" disabled>
+
+        <label>Школьная роль</label>
+        <input value="Ученик" disabled>
+
+        <button class="primary" onclick="saveProfile()">Сохранить изменения</button>
+    </div>
+
+    <div class="card">
+        <h2>Сведения об учётной записи</h2>
+        <div class="info-row">
+            <span class="muted">Номер профиля</span>
+            <b>7B-0001</b>
+        </div>
+        <div class="info-row">
+            <span class="muted">Тип учётной записи</span>
+            <b>Школьная</b>
+        </div>
+        <div class="info-row">
+            <span class="muted">Портал</span>
+            <b>Портал 7Б</b>
+        </div>
+    </div>
+
+</section>
+
+<!-- СЕРВИСЫ -->
+
+<section class="section" id="services">
+
+    <h1>Мои сервисы</h1>
+    <p class="subtitle">Электронные школьные услуги</p>
+
+    <div class="grid">
+        <div class="service" onclick="showPage('schedule')">
+            <div class="service-icon">📅</div>
+            <h3>Расписание уроков</h3>
+            <p>Просмотр расписания занятий</p>
+        </div>
+
+        <div class="service" onclick="showPage('grades')">
+            <div class="service-icon">📈</div>
+            <h3>Успеваемость</h3>
+            <p>Просмотр оценок и результатов</p>
+        </div>
+
+        <div class="service" onclick="showPage('tasks')">
+            <div class="service-icon">📖</div>
+            <h3>Домашние задания</h3>
+            <p>Список заданий по предметам</p>
+        </div>
+
+        <div class="service" onclick="showPage('documents')">
+            <div class="service-icon">📁</div>
+            <h3>Документы</h3>
+            <p>Доступ к школьным документам</p>
+        </div>
+    </div>
+
+</section>
+
+<!-- РАСПИСАНИЕ -->
+
+<section class="section" id="schedule">
+
+    <h1>Расписание</h1>
+    <p class="subtitle">Расписание занятий 7Б класса</p>
+
+    <div class="card">
+        <h2>Учебная неделя</h2>
+
+        <table>
+            <tr><th>Время</th><th>Предмет</th><th>Кабинет</th></tr>
+            <tr><td>08:30</td><td>Математика</td><td>12</td></tr>
+            <tr><td>09:25</td><td>Русский язык</td><td>18</td></tr>
+            <tr><td>10:20</td><td>История</td><td>24</td></tr>
+            <tr><td>11:20</td><td>Английский язык</td><td>15</td></tr>
+            <tr><td>12:15</td><td>Физика</td><td>21</td></tr>
+            <tr><td>13:10</td><td>География</td><td>17</td></tr>
+        </table>
+
+        <p class="muted" style="margin-top:15px;font-size:12px;">
+            Демонстрационное расписание. Уточняйте актуальные данные у школы.
+        </p>
+    </div>
+
+</section>
+
+<!-- ОЦЕНКИ -->
+
+<section class="section" id="grades">
+
+    <h1>Мои оценки</h1>
+    <p class="subtitle">Учебные результаты</p>
+
+    <div class="card">
+        <h2>Успеваемость</h2>
+        <table>
+            <tr><th>Предмет</th><th>Оценка</th></tr>
+            <tr><td>Математика</td><td>—</td></tr>
+            <tr><td>Русский язык</td><td>—</td></tr>
+            <tr><td>История</td><td>—</td></tr>
+            <tr><td>Физика</td><td>—</td></tr>
+            <tr><td>География</td><td>—</td></tr>
+            <tr><td>Английский язык</td><td>—</td></tr>
+        </table>
+        <p class="muted" style="margin-top:15px;font-size:12px;">
+            Данные в этом демонстрационном разделе не являются официальными оценками.
+        </p>
+    </div>
+
+</section>
+
+<!-- ЗАДАНИЯ -->
+
+<section class="section" id="tasks">
+
+    <h1>Домашние задания</h1>
+    <p class="subtitle">Учебные задания по предметам</p>
+
+    <div class="card">
+        <h2>Список заданий</h2>
+        <div class="info-row">
+            <span>Математика</span>
+            <b>Не добавлено</b>
+        </div>
+        <div class="info-row">
+            <span>История</span>
+            <b>Не добавлено</b>
+        </div>
+        <div class="info-row">
+            <span>Русский язык</span>
+            <b>Не добавлено</b>
+        </div>
+    </div>
+
+</section>
+
+<!-- ДОКУМЕНТЫ -->
+
+<section class="section" id="documents">
+
+    <h1>Документы</h1>
+    <p class="subtitle">Школьные материалы и документы класса</p>
+
+    <div class="card">
+        <h2>Документы класса</h2>
+        <p class="muted">Пока документы не добавлены.</p>
+    </div>
+
+</section>
+
+<!-- НАСТРОЙКИ -->
+
+<section class="section" id="settings">
+
+    <h1>Настройки</h1>
+    <p class="subtitle">Управление внешним видом и профилем</p>
+
+    <div class="card">
+        <h2>Настройки профиля</h2>
+
+        <label>Отображаемое имя</label>
+        <input id="settingsName" placeholder="Введите имя">
+
+        <button class="primary" onclick="saveSettings()">Сохранить</button>
+    </div>
+
+    <div class="card">
+        <h2>Информация о портале</h2>
+        <div class="info-row">
+            <span class="muted">Название</span>
+            <b>Портал 7Б</b>
+        </div>
+        <div class="info-row">
+            <span class="muted">Версия</span>
+            <b>1.0</b>
+        </div>
+        <div class="info-row">
+            <span class="muted">Назначение</span>
+            <b>Школьный проект</b>
+        </div>
+    </div>
+
+</section>
+
+</div>
+
+<footer>
+    Портал 7Б · Школьный информационный проект
+    <br><br>
+    Не является официальным государственным или школьным информационным ресурсом.
+</footer>
+
+<script>
+const pageIds = [
+    "home",
+    "profile",
+    "services",
+    "schedule",
+    "grades",
+    "tasks",
+    "documents",
+    "settings"
+];
+
+function showPage(page, button) {
+    pageIds.forEach(id => {
+        document.getElementById(id).classList.remove("active");
+    });
+
+    const selected = document.getElementById(page);
+    if (!selected) return;
+
+    selected.classList.add("active");
+
+    document.querySelectorAll("nav button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    if (button) {
+        button.classList.add("active");
+    } else {
+        document.querySelectorAll("nav button").forEach(btn => {
+            if (btn.getAttribute("onclick")?.includes("'" + page + "'")) {
+                btn.classList.add("active");
+            }
+        });
+    }
+
+    window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function updateName(name) {
+    const cleanName = name.trim() || "Ученик";
+
+    document.getElementById("headerName").textContent = cleanName;
+    document.getElementById("welcomeName").textContent = cleanName;
+    document.getElementById("homeName").textContent = cleanName;
+    document.getElementById("avatar").textContent =
+        cleanName.charAt(0).toUpperCase();
+
+    document.getElementById("editName").value = cleanName;
+    document.getElementById("settingsName").value = cleanName;
+
+    localStorage.setItem("portal7b_name", cleanName);
+}
+
+function saveProfile() {
+    updateName(document.getElementById("editName").value);
+    alert("Изменения сохранены!");
+}
+
+function saveSettings() {
+    updateName(document.getElementById("settingsName").value);
+    alert("Настройки сохранены!");
+}
+
+const savedName = localStorage.getItem("portal7b_name");
+
+if (savedName) {
+    updateName(savedName);
+} else {
+    updateName("Ученик");
+}
+</script>
+
+</body>
+</html>
